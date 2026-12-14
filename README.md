@@ -32,6 +32,7 @@ Everything below is **public, MIT/Apache-licensed, and reproducible** — Docker
 | [🎤 Voice and Video AI Stack](#-voice-and-video-ai-stack) | Real-time speech and vision on one DGX Spark — OpenAI-compatible streaming TTS + ASR servers, Matrix VoIP bridge with camera-frame vision for video calls, AI persona builder. **Agent starts speaking ~1.0 s into a turn** |
 | [💎 Gemma 4 Models](#-gemma-4-models) | Abliterated Gemma 4 NVFP4 quantizations, EAGLE drafters, and a 3.5×-faster DFlash serving container |
 | [🍎 Apple Silicon MLX](#-apple-silicon-mlx) | Gemma-4-12B AEON Abliterated on M-series Macs — MLX quants + one-paste OpenAI-compatible multimodal server |
+| [🐉 Qwen 4 Models](#-qwen-4-models) | Newest line — **AEON4-35B-A3B-LIBERATED**, Qwen4-35B-A3B with refusals removed and capability above stock, BF16 / FP8 / NVFP4, 543 tok/s on one DGX Spark |
 | [🐉 Qwen 3.8 Models](#-qwen-38-models) | Current flagship dense — Qwen 3.8 Ultimate Uncensored BF16 + NVFP4-MIXED, one Spark Dynamic DFlash lattice seat on Spark · **Aeon3.8-Flash-Next** 180B MoE, uncensored, 98 GiB NVFP4-XS for 1 / 2 / 4 Sparks |
 | [🐉 Qwen 3.6 Models](#-qwen-36-models) | Prior flagship line — lossless-abliterated Qwen 3.6 dense + MoE at NVFP4; prefer Qwen 3.8 MIXED for new work |
 | [🌌 Nemotron Models](#-nemotron-models) | Abliterated multimodal Nemotron 3 reasoning for Blackwell-class hardware |
@@ -156,6 +157,16 @@ Each repo ships an autonomous bring-up runbook (`AGENTS.md` / `agents.md`) along
 **Grab the weights:** [🤗 MLX-8bit](https://huggingface.co/AEON-7/Gemma-4-12B-it-AEON-Abliterated-MLX-8bit) · [🤗 MLXFP4](https://huggingface.co/AEON-7/Gemma-4-12B-it-AEON-Abliterated-MLXFP4) · [🤗 K4-BF16 source](https://huggingface.co/AEON-7/Gemma-4-12B-it-AEON-Abliterated-K4-BF16)
 
 **Qwen 3.6 MLX weights:** [🤗 MLX-8bit](https://huggingface.co/AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Multimodal-MLX-8bit) · [🤗 MLX-FP4](https://huggingface.co/AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-Multimodal-MLX-FP4) · [🤗 MTP-Drafter](https://huggingface.co/AEON-7/Qwen3.6-27B-AEON-Ultimate-Uncensored-MLX-MTP-Drafter)
+
+---
+
+## 🐉 Qwen 4 Models
+
+> Newest line. **AEON4** is Qwen4-35B-A3B, the Qwen team's (Alibaba) open-weight mixture-of-experts model (35B total, about 3B active per token), with its refusals removed by a rank-1 abliteration edit. Versus stock Qwen4 on the same tests: refusals 87/108 down to 0-2/108, capability from 85.0% (stock) to 88.75-89.6% (AEON4) on 240 items. Three builds: BF16 reference, near-lossless FP8, and NVFP4, the fastest.
+
+| Repo | Model | Architecture | Description | ★ |
+|---|---|---|---|---|
+| **[AEON4-35B-A3B-LIBERATED](https://github.com/AEON-7/AEON4-35B-A3B-LIBERATED)** | AEON4 35B-A3B LIBERATED · Qwen4-35B-A3B base | MoE · 35B total / 3B active · vision | **Uncensored Qwen4, smarter than stock** -- refusals 87/108 (stock) to 0-2/108, capability 85.0% (stock) to 88.75-89.6% on the same 240 tests, coherence and vision held. **543 tok/s** at 64 requests on one DGX Spark (NVFP4 + MTP-1), **931 tok/s** on two (TP=2). Copy-paste vLLM QuickStarts for 1 / 2 Sparks and Spark + ComfyUI, plus `AGENTS.md` so your AI agent can run it. [🤗 BF16](https://huggingface.co/AEON-7/AEON4-35B-A3B-LIBERATED-BF16) · [🤗 FP8](https://huggingface.co/AEON-7/AEON4-35B-A3B-LIBERATED-FP8) · [🤗 NVFP4](https://huggingface.co/AEON-7/AEON4-35B-A3B-LIBERATED-NVFP4) | ![](https://img.shields.io/github/stars/AEON-7/AEON4-35B-A3B-LIBERATED?style=flat&label=) |
 
 ---
 
